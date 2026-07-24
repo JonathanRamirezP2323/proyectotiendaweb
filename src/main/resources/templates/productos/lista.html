@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Productos - TiendaApp')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-4">
+
+    <!-- Mensaje de exito -->
+    <div th:if="${exito}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${exito}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Encabezado y acciones -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Catálogo de productos</h1>
+        <div>
+            <form th:action="@{/productos/importar}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-success"
+                        onclick="return confirm('Importar productos desde la API')">
+                    Importar desde API
+                </button>
+            </form>
+            <a class="btn btn-primary" th:href="@{/productos/nuevo}">+ Nuevo Producto</a>
+        </div>
+    </div>
+
+    <!-- Buscador -->
+    <form th:action="@{/productos/buscar}" method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <input type="text" name="q" class="form-control" placeholder="Buscar por nombre..."/>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+            <a class="btn btn-link" th:href="@{/productos}">Ver todos</a>
+        </div>
+    </form>
+
+    <!-- Tabla de productos -->
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${productos}">
+            <td>
+                <img th:src="${p.imagenUrl}"
+                     th:alt="${p.nombre}"
+                     class="rounded"
+                     style="width:60px; height:60px; object-fit:cover;"/>
+            </td>
+            <td th:text="${p.nombre}"></td>
+            <td th:text="${p.precioFormateado}"></td>
+            <td th:text="${p.stock}"></td>
+            <td><span class="badge bg-secondary" th:text="${p.categoriaNombre}"></span></td>
+            <td>
+                <a class="btn btn-sm btn-warning"
+                   th:href="@{/productos/editar/{id}(id=${p.id})}">Editar</a>
+                <a class="btn btn-sm btn-danger"
+                   th:href="@{/productos/eliminar/{id}(id=${p.id})}"
+                   onclick="return confirm('¿Seguro que desea eliminar este producto?')">Eliminar</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(productos)}">
+            <td colspan="6" class="text-center text-muted">No hay productos registrados.</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div> <!-- Cierre del divcontainer -->
+</body>
+</html>

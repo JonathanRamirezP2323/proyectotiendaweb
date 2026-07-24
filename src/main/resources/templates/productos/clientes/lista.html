@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Clientes - TiendaApp</title>
+</head>
+<body>
+
+<h1>Lista de Clientes</h1>
+
+<form th:action="@{/clientes/buscar}" method="get">
+    <label for="nombre">Buscar por nombre:</label>
+    <input type="text" id="nombre" name="nombre" placeholder="Nombre a buscar...">
+    <button type="submit">Buscar</button>
+    <a th:href="@{/clientes}">Ver todos</a>
+</form>
+
+<br>
+
+<a th:href="@{/clientes/nuevo}">+ Nuevo Cliente</a>
+
+<br><br>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${clientes}">
+        <td th:text="${c.id}">1</td>
+        <td th:text="${c.nombre}">Nombre</td>
+        <td th:text="${c.email}">email@ejemplo.com</td>
+        <td th:text="${c.telefono}">0999999999</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

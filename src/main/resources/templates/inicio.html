@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Inicio - TiendaApp')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+
+    <div class="mb-4">
+        <h1 class="display-6 fw-bold">TiendaApp</h1>
+        <p class="text-muted">Sistema de gestion de inventario</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="display-5 text-primary fw-bold"
+                        th:text="${resumen.totalProductos}">0</h2>
+                    <p class="text-muted mb-0">Productos registrados</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="display-5 text-success fw-bold"
+                        th:text="${resumen.totalCategorias}">0</h2>
+                    <p class="text-muted mb-0">Categorias activas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="display-5 text-warning fw-bold"
+                        th:text="${resumen.valorInventario}">$ 0</h2>
+                    <p class="text-muted mb-0">Valor del inventario</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a class="btn btn-primary btn-lg" th:href="@{/productos}">Ver catalogo</a>
+
+</div>
+</body>
+</html>
